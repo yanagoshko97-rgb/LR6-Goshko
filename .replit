@@ -1,19 +1,51 @@
-entrypoint = "лр3.py"
+# БЛОК ОПРЕДЕЛЕНИЯ ОСНОВНОГО ФАЙЛА ПРОЕКТА
+# entrypoint указывает файл, который является главным файлом программы.
+
+entrypoint = "индивидуальная_часть.py"
+
+
+# БЛОК ВЫБОРА ЯЗЫКА ПРОГРАММИРОВАНИЯ
+# modules определяет используемую версию Python.
+# В проекте применяется Python версии 3.11.
 modules = ["python-3.11"]
 
+
+# БЛОК НАСТРОЙКИ СИСТЕМНОГО ОКРУЖЕНИЯ
 [nix]
+
+# channel задает стабильный канал системных пакетов Nix.
 channel = "stable-25_05"
 packages = ["cairo", "ffmpeg-full", "freetype", "ghostscript", "glibcLocales", "gobject-introspection", "gtk3", "pkg-config", "qhull", "tcl", "tk"]
 
+
+# БЛОК НАСТРОЙКИ ТЕСТИРОВАНИЯ
 [unitTest]
+
+# language указывает язык, который используется для запуска тестов.
 language = "python3"
 
+
+# БЛОК НАСТРОЙКИ ИМПОРТА ИЗ GITHUB
 [gitHubImport]
+
+# requiredFiles задает обязательные конфигурационные файлы,
+# которые должны присутствовать при импорте проекта.
 requiredFiles = [".replit", "replit.nix"]
 
+
+# БЛОК НАСТРОЙКИ РАЗВЕРТЫВАНИЯ
 [deployment]
-run = ["python3", "лр3.py"]
+
+# run задает команду запуска приложения при развертывании.
+# В данном случае запускается файл "лр3.py" с помощью Python 3.
+run = ["python3", "индивидуальная_часть.py"]
+
+# deploymentTarget определяет целевую платформу развертывания.
 deploymentTarget = "cloudrun"
 
+
+# БЛОК НАСТРОЙКИ ПОМОЩНИКА REPLIT
 [agent]
+
+# expertMode включает расширенный режим работы встроенного помощника Replit.
 expertMode = true
